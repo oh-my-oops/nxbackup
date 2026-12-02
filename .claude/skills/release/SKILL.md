@@ -80,6 +80,7 @@ install it in a throwaway container (`podman run --rm debian:trixie …`).
 
 Short: tag, release URL, asset list with sizes, and how to install:
 - Debian/Ubuntu: `sudo apt install ./nxbackup-…deb`; Fedora: `sudo dnf install ./nxbackup-…rpm`.
+  The package is named `nx-backup` (from productName), e.g. `sudo apt remove nx-backup`.
 - Then `sudo usermod -aG wheel $USER` and log in again (the socket is `root:wheel`).
 - Arch/CachyOS: build from source with `sudo packaging/install.sh`.
 

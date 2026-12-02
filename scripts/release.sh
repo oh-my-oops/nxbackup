@@ -170,7 +170,10 @@ SCRIPTS=$(jq -n --arg p "$ROOT/packaging/linux" '{
 }')
 jq -n --argjson f "$FILES" --argjson s "$SCRIPTS" '{bundle: {
   category: "Utility",
+  publisher: "oh my oops!",
+  homepage: "https://github.com/oh-my-oops/nxbackup",
   shortDescription: "Sao lưu toàn hệ thống lên NAS (btrfs snapshot + restic)",
+  longDescription: "Chụp snapshot btrfs rồi sao lưu bằng restic (mã hoá, chỉ gửi phần thay đổi) lên NAS qua SFTP. Gồm daemon root chạy bằng systemd, lịch sao lưu hằng ngày và giao diện NX Backup.",
   linux: {
     deb: ({files: $f, depends: ["restic", "btrfs-progs", "openssh-client"]} + $s),
     rpm: ({files: $f, depends: ["restic", "btrfs-progs", "openssh-clients"]} + $s)
