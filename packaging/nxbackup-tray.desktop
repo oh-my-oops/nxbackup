@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=NX Backup (tray)
+Comment=Hiện trạng thái sao lưu ở khay hệ thống
+Exec=/usr/local/bin/nxbackup-gui --tray
+Icon=nxbackup
+Terminal=false
+Categories=System;Utility;
+X-GNOME-Autostart-enabled=true

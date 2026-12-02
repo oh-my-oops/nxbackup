@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=NX Backup
+Comment=Sao lưu toàn hệ thống lên NAS
+Exec=/usr/local/bin/nxbackup-gui
+Icon=nxbackup
+Terminal=false
+Categories=System;Utility;

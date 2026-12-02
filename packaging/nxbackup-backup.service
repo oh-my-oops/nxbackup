@@ -1,0 +1,12 @@
+[Unit]
+Description=Chạy một lượt backup nxbackup
+Requires=nxbackupd.service
+After=nxbackupd.service
+
+[Service]
+Type=oneshot
+# Sends the command over the socket and waits for the job, so the exit code
+# reflects the real outcome and `systemctl status` shows whether the last run
+# succeeded.
+ExecStart=/usr/local/bin/nxbackupd run-backup
+TimeoutStartSec=infinity

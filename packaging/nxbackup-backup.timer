@@ -1,0 +1,15 @@
+[Unit]
+Description=Backup định kỳ bằng nxbackup
+
+[Timer]
+# The real time is written by nxbackupd into the schedule.conf drop-in from
+# what is configured in the GUI. The value below is only the default until
+# that drop-in exists.
+OnCalendar=*-*-* 02:00:00
+# If the machine is off when the time comes, run on the next boot — important
+# for a personal machine that is not on 24/7.
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

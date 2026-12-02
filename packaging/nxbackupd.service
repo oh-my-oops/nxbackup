@@ -1,0 +1,20 @@
+[Unit]
+Description=nxbackup daemon (điều phối snapshot btrfs và restic)
+Documentation=file:///usr/local/share/doc/nxbackup/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/nxbackupd daemon
+Restart=on-failure
+RestartSec=5
+
+# The daemon needs root: creating btrfs snapshots, mounting, and reading every
+# user's files. That rules out ProtectSystem/PrivateDevices — they would block
+# exactly those operations. The real boundary is the socket's permissions
+# (root:wheel 0660).
+NoNewPrivileges=no
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+[package]
+name = "nxbackup-gui"
+version.workspace = true
+edition.workspace = true
+description = "Giao diện cho nxbackup"
+
+[lib]
+name = "gui_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+nxbackup-protocol = { path = "../../crates/protocol" }
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+chrono.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
