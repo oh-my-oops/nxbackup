@@ -5,6 +5,16 @@
 Sao lưu toàn hệ thống của máy này lên NAS, dùng btrfs snapshot để dữ liệu nhất
 quán và restic để dedup + mã hoá.
 
+## Giấy phép
+
+[![CC BY-NC-SA 4.0](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.vi)
+
+Mã nguồn nxbackup theo **[CC BY-NC-SA 4.0](LICENSE)** — © 2026 Hồ Thái Thăng (@thangho98):
+
+- **BY** — dùng lại phải ghi công tác giả và dẫn link repo gốc.
+- **NC** — **không dùng cho mục đích thương mại** (không bán, không đưa vào sản phẩm/dịch vụ thu tiền).
+- **SA** — bản sửa đổi phải phát hành **cùng giấy phép** này (công khai mã nguồn của bản sửa).
+
 ## Kiến trúc
 
 ```
