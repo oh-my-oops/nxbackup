@@ -2216,7 +2216,7 @@ dependencies = [
 
 [[package]]
 name = "nxbackup-gui"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -2232,7 +2232,7 @@ dependencies = [
 
 [[package]]
 name = "nxbackup-protocol"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "serde",
@@ -2241,7 +2241,7 @@ dependencies = [
 
 [[package]]
 name = "nxbackupd"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "chrono",
