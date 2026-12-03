@@ -1,0 +1,27 @@
+name: release
+
+# A new v* tag (made by `scripts/release.sh patch --tag-only`) is built and released on the
+# self-hosted runner on anh's PC: cargo test → .deb + .rpm → GitHub Release.
+on:
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: [self-hosted, home]
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Keep target/ between runs so cargo builds incrementally instead of from scratch.
+          clean: false
+      - run: scripts/release.sh --from-tag "$GITHUB_REF_NAME"
+        env:
+          GH_TOKEN: ${{ github.token }}
